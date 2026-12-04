@@ -17,4 +17,15 @@ const signupValidation = (req)=>{
         throw new Error("Enter Strong password: ")
     }
 }
-module.exports = signupValidation
+
+const validateProfileEdit = (req)=>{
+    const allowedFields = [
+        "firstName", 
+        "lastName", 
+        "photoUrl"
+    ]
+    const isEditAllowed = Object.keys(req.body).every((field)=> allowedFields.includes(field))
+    return isEditAllowed
+}
+
+module.exports = {signupValidation, validateProfileEdit}

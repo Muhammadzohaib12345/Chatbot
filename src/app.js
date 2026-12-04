@@ -3,12 +3,15 @@ const express = require("express")
 const connectDb = require("./config/database")
 const authRouter = require("./routes/authRoute")
 const cookieParser = require("cookie-parser")
+const profileRouter = require("./routes/profileRoutes")
 const app = express()
+
 app.use(express.json())
 app.use(cookieParser())
 
 
 app.use("/", authRouter)
+app.use("/", profileRouter)
 connectDb() 
 .then(()=>{
     console.log("connected successfully")
