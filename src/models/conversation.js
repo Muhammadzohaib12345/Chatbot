@@ -23,4 +23,4 @@ const conversationSchema = new Schema({
 })
 conversationSchema.index({ userId: 1, updatedAt: -1 })
 const Conversation = mongoose.model("Conversation", conversationSchema)
-module.exports = conversation
+module.exports = Conversation
