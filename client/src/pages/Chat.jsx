@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
+import Markdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 import api, { getError } from "../api"
 
 const Chat = () => {
   const [chats, setChats] = useState([])
   const [search, setSearch] = useState("")
-  const [activeId, setActiveId] = useState(null)
+  const [params, setParams] = useSearchParams()
+  const [activeId, setActiveId] = useState(params.get("chat"))
   const [messages, setMessages] = useState([])
   const [text, setText] = useState("")
   const [busy, setBusy] = useState(false)
@@ -40,9 +43,20 @@ const Chat = () => {
       const res = await api.get(`/messages/${id}`)
       setMessages(res.data.data)
     } catch (err) {
+      setActiveId(null) // ghalat ya delete hui chat id
       handleError(err)
     }
   }
+
+  // reload par URL wali chat dobara kholo
+  useEffect(() => {
+    if (activeId) openChat(activeId)
+  }, [])
+
+  // chat badle to URL bhi update karo
+  useEffect(() => {
+    setParams(activeId ? { chat: activeId } : {}, { replace: true })
+  }, [activeId])
 
   const deleteChat = async (id) => {
     if (!window.confirm("Delete this chat?")) return
@@ -115,7 +129,11 @@ const Chat = () => {
         <div className="messages">
           {!messages.length && !busy && <h2>Ask anything to start a chat</h2>}
           {messages.map((m) => (
-            <div key={m._id} className={`msg ${m.role}`}>{m.content}</div>
+            <div key={m._id} className={`msg ${m.role}`}>
+              {m.role === "assistant"
+                ? <Markdown remarkPlugins={[remarkGfm]}>{m.content}</Markdown>
+                : m.content}
+            </div>
           ))}
           {busy && <div className="msg assistant">Thinking…</div>}
           <div ref={bottom} />
