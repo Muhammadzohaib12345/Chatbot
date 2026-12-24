@@ -6,7 +6,7 @@ const {token} = req.cookies
 if(!token){
     throw new Error("Invalid token!!!")
 }
-const decodedObj = await jwt.verify(token, process.env.JWTSCRETE)
+const decodedObj = await jwt.verify(token, process.env.JWT_SCRETE)
 const id = decodedObj.userId
 const user = await User.findById(id)
 if(!user){
@@ -15,7 +15,7 @@ if(!user){
 req.user = user
 next()
     }catch(err){
-res.status(400).json({
+res.status(401).json({
     message: err.message
 })
     }
