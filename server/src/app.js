@@ -18,10 +18,10 @@ app.use(cors({
 }))
 
 
-app.use("/", authRouter)
-app.use("/", profileRouter)
-app.use("/", conversationRouter)
-app.use("/", messageRouter)
+app.use("/api", authRouter)
+app.use("/api", profileRouter)
+app.use("/api", conversationRouter)
+app.use("/api", messageRouter)
 connectDb() 
 .then(()=>{
     console.log("connected successfully")

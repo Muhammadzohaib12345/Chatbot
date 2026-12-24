@@ -10,8 +10,11 @@ const getAIReply = async (messages) => {
 
     const response = await ai.models.generateContent({
         model: process.env.GEMINI_MODEL,
-        contents
-    })
+        contents,
+        config: {
+        systemInstruction: "Answer clearly and briefly. Give details only when the user asks."
+    }
+})
 
     return response.text
 }
