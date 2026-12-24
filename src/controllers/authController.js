@@ -88,7 +88,6 @@ const login = async(req, res)=>{
 }
 
 const logout = async(req, res)=>{
-        const loggedInUser = req.user
 res.clearCookie("token")
     res.status(200).json({
         message: "Logout successfully!"

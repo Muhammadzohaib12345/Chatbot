@@ -1,6 +1,5 @@
 const Message = require("../models/message")
 const Conversation = require("../models/conversation")
-const userAuth = require("../middlewares/auth")
 
 const createConversations = async(req, res)=>{
         try{

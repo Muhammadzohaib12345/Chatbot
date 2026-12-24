@@ -1,26 +1,30 @@
-## ChatBOt APIS
+# Chatbot APIs
 
-# authRoute
+## MVP
+
+### Auth
 - POST /signup - Done
 - POST /login - Done
 - POST /logout - Done
 
-# conversationRoutes
+### Profile
+- GET /profile - Done
+- PATCH /profile/edit - Done
+
+### Conversations
 - POST /conversations - Done
-- GET /conversations - Done
-- GET /conversations/:id (To GET One Conversation)
-- PATCH /conversations/:id (To RENAME Conversation)
-- DELETE /conversations/:id (To DELETE Conversation)
+- GET /conversations?search= (list and search by title) - Done
+- DELETE /conversations/:id - Done
 
+### Messages
+- POST /messages/:conversationId (send message, get AI reply) - Done
+- GET /messages/:conversationId - Done
 
-# messageRoutes
-- POST /messages/:conversationId (To SEND a message)
-- GET /messages/:conversationId (To GET conversation messages)
-- DELETE /messages/:messageId (To DELETE a message)
-- PATCH /messages/:messageId (To EDIT a message)
-- DELETE /messages/:conversationId/all (To CLEAR chat history)
-
-
-## V2
-- PATCH /conversations/:id/archive (To ARCHIVE a conversation)
-- PATCH /conversations/:id/unarchive (To UNARCHIVE a conversation)
+## V2 (not in MVP)
+- GET /conversations/:id
+- PATCH /conversations/:id (rename)
+- PATCH /conversations/:id/archive
+- PATCH /conversations/:id/unarchive
+- PATCH /messages/:messageId (edit)
+- DELETE /messages/:messageId
+- DELETE /messages/:conversationId/all (clear history)

@@ -37,7 +37,6 @@ const history = await Message.find({
 }).sort({ createdAt: -1}).limit(19)
 
 const replyText = await getAIReply(history.reverse())
-console.log("2. AI ka jawab aa gaya")
 
 const reply = await Message.create({
     conversationId,
@@ -81,11 +80,12 @@ if(!chat){
         data: messages,
         message: "Your messages fetched successfully!"
     })
-    }catch(error){
+    }catch(err){
 console.error("Message error ", err.message)
 res.status(500).json({
     message: "Something went wrong"
 })
     }
 }
+
 module.exports = {sendMessages, getMessages}
